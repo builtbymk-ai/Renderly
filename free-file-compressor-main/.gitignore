@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test + tooling artifacts
+test-results/
+playwright-report/
+.vly-run/
+.claude/
+
+# Local env files
+.env
+.env.local
+.DS_Store

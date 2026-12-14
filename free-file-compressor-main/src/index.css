@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Light table: warm paper under a lamp, ink, one safe-light accent.
+     The ground is a step darker than the sheets so cards read as paper on a
+     desk, not as white holes cut in the page. */
+  --color-ink: oklch(0.235 0.014 60);
+  --color-ink-2: oklch(0.345 0.014 60);
+  --color-ink-3: oklch(0.45 0.012 60);
+  --color-paper: oklch(0.953 0.01 84);
+  --color-line: oklch(0.9 0.012 82);
+  /* Accent text needs 4.5:1 on the oat surfaces too, not just on paper. */
+  --color-accent: oklch(0.535 0.19 30);
+  --color-accent-2: oklch(0.485 0.19 30);
+  --color-surface: oklch(0.996 0.002 90);
+  --color-surface-2: oklch(0.933 0.012 84);
+  --color-border: oklch(0.85 0.015 82);
+  --color-muted: oklch(0.455 0.013 70);
+  --color-success: oklch(0.47 0.12 155);
+  /* Warning is body-sized copy in error banners: 4.5:1 on paper and on oat. */
+  --color-warn: oklch(0.515 0.155 50);
+  --color-ghost: oklch(0.74 0.01 82);
+  /* Ink for text sitting on a filled accent or status chip. */
+  --color-on-accent: oklch(0.995 0.002 90);
+  --color-on-status: oklch(0.995 0.002 90);
+  /* Form controls need a 3:1 boundary; hairlines do not. */
+  --color-control-border: oklch(0.62 0.014 75);
+  --page-glow: oklch(0.985 0.004 90);
+}
+
+:root {
+  /* One elevation, used only where something actually floats. */
+  --shadow-float: 0 1px 1px oklch(0.3 0.02 60 / 0.04), 0 10px 24px -16px oklch(0.3 0.03 60 / 0.3);
+  /* Sheets sit on the desk: a hairline plus the shortest possible shadow. */
+  --shadow-panel: 0 1px 1px oklch(0.35 0.02 60 / 0.05), 0 2px 6px -4px oklch(0.35 0.03 60 / 0.12);
+  --panel-bg: var(--color-surface);
+  --panel-border: var(--color-line);
+  caret-color: var(--color-accent);
+  accent-color: var(--color-accent);
+}
+
+.dark {
+  --color-ink: oklch(0.965 0.006 80);
+  --color-ink-2: oklch(0.885 0.006 80);
+  --color-ink-3: oklch(0.78 0.008 80);
+  --color-paper: oklch(0.152 0.009 62);
+  --color-line: oklch(0.315 0.011 62);
+  --color-accent: oklch(0.72 0.16 35);
+  --color-accent-2: oklch(0.79 0.14 38);
+  --color-surface: oklch(0.208 0.009 60);
+  --color-surface-2: oklch(0.262 0.01 60);
+  --color-border: oklch(0.4 0.013 62);
+  --color-muted: oklch(0.725 0.011 70);
+  --color-success: oklch(0.73 0.13 155);
+  --color-warn: oklch(0.8 0.13 70);
+  --color-ghost: oklch(0.5 0.008 60);
+  /* The dark accent is light, so its label has to go dark to stay readable. */
+  --color-on-accent: oklch(0.2 0.014 45);
+  --color-on-status: oklch(0.18 0.012 60);
+  --color-control-border: oklch(0.62 0.014 70);
+  --page-glow: oklch(0.235 0.01 62);
+
+  --shadow-float: 0 1px 1px oklch(0.05 0 0 / 0.5), 0 14px 30px -18px oklch(0.02 0 0 / 0.7);
+  --shadow-panel: 0 1px 1px oklch(0.02 0 0 / 0.5), 0 2px 8px -4px oklch(0.02 0 0 / 0.45);
+}
+
+html,
+body {
+  background-color: var(--color-paper);
+  /* The lamp above the desk, not a texture: one very wide, very weak light. */
+  background-image: radial-gradient(120% 55% at 50% -8%, var(--page-glow) 0%, transparent 62%);
+  background-repeat: no-repeat;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  /* Anchor jumps must clear the sticky header. */
+  scroll-padding-top: 5rem;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+/* iOS zooms any control whose text is under 16px. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: inherit;
+  }
+}
+
+::placeholder {
+  color: var(--color-ink-3);
+  opacity: 1;
+}
+
+/* `text-wrap` overrides `white-space`, so keep it off anything set to truncate. */
+p:not(.truncate),
+li:not(.truncate) {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-accent) 24%, transparent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--color-border);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-3);
+}
+
+@layer utilities {
+  /* Floating panel: surface, hairline, the one shadow. */
+  .panel {
+    background-color: var(--panel-bg);
+    border-color: var(--panel-border);
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Flat card: surface, hairline, and the shortest edge shadow. */
+  .panel-flat {
+    background-color: var(--panel-bg);
+    border-color: var(--panel-border);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* The header is a sheet of glass over the desk: lets the page tint through. */
+  .app-header {
+    background-color: color-mix(in oklab, var(--color-paper) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+    backdrop-filter: blur(12px) saturate(115%);
+  }
+
+  /* Every measurement in this product is a number: size, pixels, percent. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Type scale. Five steps, no ad-hoc sizes in components. */
+  .t-display {
+    font-size: 21px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .t-title {
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .t-subtitle {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .t-body {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  .t-meta {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  /* Field labels and section eyebrows: sentence case, weight does the work. */
+  .t-label {
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  /* The floor for a control the user has to hit with a thumb. */
+  .tap {
+    min-height: 44px;
+  }
+
+  /* Text and select controls share one shell so no field drifts. */
+  .field {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--color-control-border);
+    background-color: var(--color-surface);
+    padding: 0.45rem 0.7rem;
+    color: var(--color-ink);
+    transition: border-color 120ms ease;
+  }
+
+  .field:hover:not(:disabled) {
+    border-color: var(--color-ink-3);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+
+  .field:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  /* Chrome's number spinners fight a right-aligned numeric field. */
+  .num::-webkit-outer-spin-button,
+  .num::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .num[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Transparency checkerboard behind generated assets. */
+  .checker {
+    background-color: var(--color-surface-2);
+    background-image:
+      linear-gradient(45deg, var(--color-surface) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--color-surface) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--color-surface) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--color-surface) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+
+  /* The one authored entrance: a mode change settles in, nothing else moves. */
+  .mode-in {
+    animation: mode-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes mode-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect reduced-motion: keep everything visible, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .mode-in {
+    animation: none !important;
+  }
+}
